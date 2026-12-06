@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"> 
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,20 +19,19 @@
     --muted:#6a8aaa;
     --border:#1a2d45;
     --card:#080f1e;
-    --glow:rgba(30,144,255,0.18);
   }
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.6;overflow-x:hidden}
+  img,video{max-width:100%}
 
-  /* ====== PCB BACKGROUND SVG ====== */
+  /* ====== BACKGROUND ====== */
   .pcb-bg{
-  position:fixed;top:0;left:0;right:0;bottom:0;z-index:-2;pointer-events:none;overflow:hidden;
-  background-image:url('Background.jpeg');
-  background-size:cover;
-  background-position:center;
-  opacity:0.15;
-}
-.pcb-bg svg{display:none}
+    position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
+    background-image:url('Background.jpeg');
+    background-size:cover;
+    background-position:center;
+    opacity:0.15;
+  }
 
   /* ====== NAV ====== */
   nav{
@@ -47,14 +46,17 @@
   .nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-family:'Space Mono',monospace;transition:color .2s}
   .nav-links a:hover{color:var(--accent)}
   .hamburger{display:none;background:none;border:none;color:var(--text);font-size:24px;cursor:pointer}
-  @media(max-width:600px){
-    .nav-links{display:none;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:1rem 2rem;gap:1rem}
+  @media(max-width:700px){
+    nav{padding:1rem}
+    .nav-logo{font-size:11px}
+    .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:1rem 2rem;gap:1rem}
     .nav-links.open{display:flex}
     .hamburger{display:block}
   }
 
   /* ====== SECTIONS ====== */
-  section{padding:5rem 2rem;max-width:900px;margin:0 auto}
+  section{padding:5rem 2rem;max-width:960px;margin:0 auto}
+  @media(max-width:600px){section{padding:4rem 1rem}}
 
   /* ====== HERO ====== */
   #hero{
@@ -62,9 +64,10 @@
     padding-top:5rem;position:relative;max-width:100%;
   }
   .hero-inner{
-    max-width:960px;margin:0 auto;width:100%;padding:0 2rem;
+    max-width:1040px;margin:0 auto;width:100%;padding:0 2rem;
     display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;
   }
+  @media(max-width:600px){.hero-inner{padding:0 1rem}}
   .hero-left{flex:1;min-width:260px;display:flex;flex-direction:column;justify-content:center}
   .hero-glow{
     position:absolute;width:500px;height:500px;
@@ -101,14 +104,15 @@
   }
   .btn-outline:hover{border-color:var(--accent);box-shadow:0 0 15px rgba(30,144,255,0.2)}
 
-  /* ====== NAMETAG PENDULUM ====== */
+  /* ====== NAMETAG PENDULUM (diperbesar) ====== */
   .pendulum-stage{
-    position:relative;width:260px;height:480px;
+    position:relative;width:300px;height:640px;
     flex-shrink:0;opacity:0;animation:fadeUp .6s .3s forwards;
+    margin:0 auto;
   }
   .p-hint{
     position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
-    font-family:'Space Mono',monospace;font-size:8px;color:rgba(30,144,255,.3);
+    font-family:'Space Mono',monospace;font-size:9px;color:rgba(30,144,255,.4);
     letter-spacing:1px;white-space:nowrap;
   }
   .p-anchor{
@@ -126,37 +130,37 @@
   #p-card{position:absolute;z-index:19;cursor:grab;touch-action:none}
   #p-card:active{cursor:grabbing}
   .p-clip{
-    width:22px;height:13px;background:rgba(30,144,255,.2);
+    width:26px;height:15px;background:rgba(30,144,255,.2);
     border:1px solid rgba(30,144,255,.45);border-radius:3px;margin:0 auto;
   }
   .nametag-card{
-    width:210px;background:rgba(7,14,26,0.97);
-    border:1px solid rgba(30,144,255,.3);border-radius:12px;
-    padding:1.1rem 1rem;
+    width:260px;background:rgba(7,14,26,0.97);
+    border:1px solid rgba(30,144,255,.3);border-radius:14px;
+    padding:1.2rem 1.1rem;
     box-shadow:0 8px 40px rgba(0,0,0,.7),0 0 25px rgba(30,144,255,.08),
                inset 0 1px 0 rgba(255,255,255,.04);
   }
   .nt-logo{
-    font-family:'Space Mono',monospace;font-size:7px;color:rgba(30,144,255,.65);
-    letter-spacing:1.5px;text-align:center;
-    border-bottom:1px solid rgba(30,144,255,.12);padding-bottom:.5rem;margin-bottom:.7rem;
+    font-family:'Space Mono',monospace;font-size:8.5px;color:rgba(30,144,255,.7);
+    letter-spacing:1.8px;text-align:center;
+    border-bottom:1px solid rgba(30,144,255,.12);padding-bottom:.55rem;margin-bottom:.8rem;
   }
   .nt-photo{
-    width:120px;height:150px;border-radius:8px;margin:0 auto .7rem;
+    width:190px;height:240px;border-radius:10px;margin:0 auto .85rem;
     background:linear-gradient(135deg,#050d1a,#0a1f3a,#050d1a);
-    border:2px solid rgba(30,144,255,.2);
+    border:2px solid rgba(30,144,255,.25);
     display:flex;align-items:center;justify-content:center;
-    font-size:34px;color:rgba(30,144,255,.2);overflow:hidden;
+    font-size:44px;color:rgba(30,144,255,.25);overflow:hidden;
   }
-  .nt-photo img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-  .nt-name{font-size:8.5px;font-weight:700;text-align:center;color:var(--text);margin-bottom:.15rem;letter-spacing:.2px}
-  .nt-role{font-size:6.5px;color:var(--muted);text-align:center;font-family:'Space Mono',monospace;margin-bottom:.5rem;letter-spacing:.5px}
+  .nt-photo img{width:100%;height:100%;object-fit:cover;border-radius:8px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+  .nt-name{font-size:11.5px;font-weight:700;text-align:center;color:var(--text);margin-bottom:.2rem;letter-spacing:.3px}
+  .nt-role{font-size:8.5px;color:var(--muted);text-align:center;font-family:'Space Mono',monospace;margin-bottom:.6rem;letter-spacing:.5px}
   .nt-badge{
     background:rgba(30,144,255,.07);border:1px solid rgba(30,144,255,.2);
-    color:rgba(30,144,255,.75);font-size:6px;text-align:center;
-    padding:.2rem .4rem;border-radius:4px;font-family:'Space Mono',monospace;letter-spacing:.5px;
+    color:rgba(30,144,255,.8);font-size:8px;text-align:center;
+    padding:.25rem .5rem;border-radius:4px;font-family:'Space Mono',monospace;letter-spacing:.5px;
   }
-  .nt-stripes{display:flex;gap:3px;margin-top:.5rem;justify-content:center}
+  .nt-stripes{display:flex;gap:3px;margin-top:.6rem;justify-content:center}
   .nt-stripe{height:3px;border-radius:2px;flex:1}
 
   /* ====== SECTION HEADERS ====== */
@@ -164,7 +168,7 @@
   .sec-title{font-size:2rem;font-weight:800;margin-bottom:2.5rem;position:relative}
   .sec-title::after{content:'';display:block;width:40px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));margin-top:.5rem;border-radius:2px}
 
-  /* ====== BLUEPRINT BG — blue version ====== */
+  /* ====== BLUEPRINT BG ====== */
   .blueprint-section{position:relative}
   .blueprint-section::before{
     content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -176,7 +180,7 @@
     background-size:80px 80px,80px 80px,20px 20px,20px 20px;
   }
 
-  /* ====== ABOUT — justify text ====== */
+  /* ====== ABOUT ====== */
   .about-intro{color:var(--muted);font-size:.97rem;line-height:1.8;margin-bottom:2rem;text-align:justify}
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
   @media(max-width:600px){.about-grid{grid-template-columns:1fr}}
@@ -206,11 +210,10 @@
     display:flex;align-items:center;justify-content:center;overflow:hidden;
   }
   .sw-badge img{width:100%;height:100%;object-fit:contain}
-  .sw-badge svg{width:18px;height:18px}
   .chip-name{font-size:.82rem;font-weight:600;color:var(--text)}
   .chip-desc{font-size:.7rem;color:var(--muted)}
 
-  /* ====== TIMELINE — justify ====== */
+  /* ====== TIMELINE ====== */
   .timeline{position:relative;padding-left:2rem}
   .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
   .tl-item{position:relative;margin-bottom:2.5rem}
@@ -225,48 +228,59 @@
   .tl-place{font-size:.83rem;color:var(--muted);margin-bottom:.4rem}
   .tl-desc{font-size:.9rem;color:var(--muted);line-height:1.7;text-align:justify}
 
-  /* ====== PROJECTS — justify ====== */
-  .proj-grid{display:grid;gap:1.25rem}
+  /* ====== PROJECTS & SERTIFIKAT ====== */
+  .proj-grid{display:grid;gap:1.75rem}
   .proj-card{
     background:var(--card);border:1px solid var(--border);border-radius:12px;
     padding:1.5rem;transition:border-color .2s,box-shadow .2s;
   }
   .proj-card:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(30,144,255,.1)}
   .proj-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.75rem}
-  .proj-title{font-weight:700;font-size:1.05rem}
+  .proj-title{font-weight:700;font-size:1.1rem}
   .proj-badge{
     background:rgba(30,144,255,.1);border:1px solid rgba(30,144,255,.35);
     color:var(--accent);font-size:10px;padding:.2rem .6rem;border-radius:20px;
     font-family:'Space Mono',monospace;white-space:nowrap;flex-shrink:0;
   }
-  .proj-desc{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem;text-align:justify}
+  @media(max-width:600px){
+    .proj-header{flex-direction:column;gap:.5rem}
+    .proj-badge{white-space:normal}
+    .proj-card{padding:1.1rem}
+  }
+  .proj-desc{color:var(--muted);font-size:.92rem;line-height:1.75;margin-bottom:1rem;text-align:justify}
   .proj-tags{display:flex;flex-wrap:wrap;gap:.4rem}
   .tag{
     background:var(--bg3);border:1px solid var(--border);color:var(--muted);
     font-size:10px;padding:.2rem .55rem;border-radius:4px;font-family:'Space Mono',monospace;
   }
 
-    /* ====== Sertifikasi — justify ====== */
-  .proj-grid{display:grid;gap:1.25rem}
-  .proj-card{
-    background:var(--card);border:1px solid var(--border);border-radius:12px;
-    padding:1.5rem;transition:border-color .2s,box-shadow .2s;
+  /* Foto & video disusun ke bawah, lebar penuh kartu */
+  .media-stack{display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem}
+  .media-stack img,
+  .media-stack video,
+  .tl-item > img{
+    display:block;width:100%;height:auto;
+    border-radius:10px;border:1px solid var(--border);
+    background:#000;
   }
-  .proj-card:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(30,144,255,.1)}
-  .proj-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.75rem}
-  .proj-title{font-weight:700;font-size:1.05rem}
-  .proj-badge{
-    background:rgba(30,144,255,.1);border:1px solid rgba(30,144,255,.35);
-    color:var(--accent);font-size:10px;padding:.2rem .6rem;border-radius:20px;
-    font-family:'Space Mono',monospace;white-space:nowrap;flex-shrink:0;
+  .media-stack video{max-height:640px}
+  .media-stack img,
+  .tl-item > img{cursor:zoom-in}
+  .tl-item > img{margin-top:.9rem}
+  .media-note{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-top:.9rem;letter-spacing:1px}
+
+  /* ====== LIGHTBOX ====== */
+  #lightbox{
+    position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.93);
+    display:none;align-items:center;justify-content:center;padding:1rem;cursor:zoom-out;
   }
-  .proj-desc{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:1rem;text-align:justify}
-  .proj-tags{display:flex;flex-wrap:wrap;gap:.4rem}
-  .tag{
-    background:var(--bg3);border:1px solid var(--border);color:var(--muted);
-    font-size:10px;padding:.2rem .55rem;border-radius:4px;font-family:'Space Mono',monospace;
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:96vw;max-height:94vh;border-radius:8px;box-shadow:0 0 40px rgba(30,144,255,.25)}
+  #lbClose{
+    position:absolute;top:1rem;right:1.25rem;color:var(--text);font-size:28px;
+    background:none;border:none;cursor:pointer;font-family:'Space Mono',monospace;
   }
- 
+
   /* ====== CONTACT ====== */
   .contact-intro{color:var(--muted);font-size:.95rem;margin-bottom:2rem;text-align:justify}
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -274,7 +288,7 @@
   .contact-item{
     background:var(--card);border:1px solid var(--border);border-radius:10px;
     padding:1.25rem;display:flex;align-items:center;gap:1rem;
-    text-decoration:none;transition:border-color .2s,box-shadow .2s;
+    text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s;
   }
   .contact-item:hover{border-color:var(--accent);box-shadow:0 0 15px rgba(30,144,255,.12)}
   .contact-icon{
@@ -284,179 +298,26 @@
     font-size:20px;color:var(--accent);
   }
   .contact-label{font-size:.7rem;color:var(--muted);font-family:'Space Mono',monospace;letter-spacing:1px;margin-bottom:.15rem}
-  .contact-val{font-size:.9rem;font-weight:600;color:var(--text)}
+  .contact-val{font-size:.9rem;font-weight:600;color:var(--text);word-break:break-word}
 
-  /* ====== DIVIDER ====== */
-  .divider{height:1px;background:var(--border);max-width:900px;margin:0 auto}
-
-  /* ====== FOOTER ====== */
+  /* ====== DIVIDER & FOOTER ====== */
+  .divider{height:1px;background:var(--border);max-width:960px;margin:0 auto}
   footer{
     text-align:center;padding:2rem;
     font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);
     border-top:1px solid var(--border);
   }
-  footer p+p{margin-top:.4rem}
 
   /* ====== ANIMATIONS ====== */
   @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
   .reveal.visible{opacity:1;transform:none}
-
-  /* PCB traces glow animation */
-  @keyframes tracePulse{0%,100%{opacity:.12}50%{opacity:.22}}
-  .pcb-trace{animation:tracePulse 3s ease-in-out infinite}
-  .pcb-trace:nth-child(2){animation-delay:.8s}
-  .pcb-trace:nth-child(3){animation-delay:1.6s}
-  .pcb-trace:nth-child(4){animation-delay:.4s}
-  .pcb-trace:nth-child(5){animation-delay:1.2s}
 </style>
 </head>
 <body>
 
-<!-- ====== PCB BACKGROUND ====== -->
-<div class="pcb-bg">
-  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="pcbGlow" cx="50%" cy="60%" r="55%">
-        <stop offset="0%" stop-color="#1e90ff" stop-opacity="0.25"/>
-        <stop offset="100%" stop-color="#04080f" stop-opacity="0"/>
-      </radialGradient>
-      <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
-    </defs>
-    <rect width="1440" height="900" fill="url(#pcbGlow)"/>
-    <!-- PCB traces - horizontal main lines -->
-    <g stroke="#1e90ff" stroke-width="1.5" fill="none" class="pcb-trace">
-      <line x1="0" y1="200" x2="300" y2="200"/>
-      <line x1="300" y1="200" x2="350" y2="250"/>
-      <line x1="350" y1="250" x2="650" y2="250"/>
-      <line x1="650" y1="250" x2="700" y2="200"/>
-      <line x1="700" y1="200" x2="1000" y2="200"/>
-      <line x1="1000" y1="200" x2="1050" y2="150"/>
-      <line x1="1050" y1="150" x2="1440" y2="150"/>
-    </g>
-    <g stroke="#1e90ff" stroke-width="1" fill="none" class="pcb-trace">
-      <line x1="0" y1="400" x2="200" y2="400"/>
-      <line x1="200" y1="400" x2="250" y2="350"/>
-      <line x1="250" y1="350" x2="500" y2="350"/>
-      <line x1="500" y1="350" x2="550" y2="400"/>
-      <line x1="550" y1="400" x2="900" y2="400"/>
-      <line x1="900" y1="400" x2="950" y2="450"/>
-      <line x1="950" y1="450" x2="1440" y2="450"/>
-    </g>
-    <g stroke="#00b4ff" stroke-width="1" fill="none" class="pcb-trace">
-      <line x1="0" y1="600" x2="150" y2="600"/>
-      <line x1="150" y1="600" x2="200" y2="550"/>
-      <line x1="200" y1="550" x2="800" y2="550"/>
-      <line x1="800" y1="550" x2="850" y2="600"/>
-      <line x1="850" y1="600" x2="1200" y2="600"/>
-      <line x1="1200" y1="600" x2="1250" y2="650"/>
-      <line x1="1250" y1="650" x2="1440" y2="650"/>
-    </g>
-    <!-- Vertical traces -->
-    <g stroke="#1e90ff" stroke-width="1.5" fill="none" class="pcb-trace">
-      <line x1="350" y1="0" x2="350" y2="250"/>
-      <line x1="350" y1="250" x2="350" y2="350"/>
-    </g>
-    <g stroke="#1e90ff" stroke-width="1" fill="none" class="pcb-trace">
-      <line x1="700" y1="0" x2="700" y2="200"/>
-      <line x1="700" y1="200" x2="700" y2="350"/>
-      <line x1="700" y1="350" x2="700" y2="550"/>
-    </g>
-    <g stroke="#00b4ff" stroke-width="1" fill="none" class="pcb-trace">
-      <line x1="1050" y1="0" x2="1050" y2="150"/>
-      <line x1="1050" y1="150" x2="1050" y2="450"/>
-      <line x1="1050" y1="450" x2="1050" y2="650"/>
-      <line x1="1050" y1="650" x2="1050" y2="900"/>
-    </g>
-    <!-- Via dots (solder points) -->
-    <g fill="none" stroke="#1e90ff" stroke-width="1.5" filter="url(#blur2)">
-      <circle cx="350" cy="250" r="5"/>
-      <circle cx="700" cy="200" r="5"/>
-      <circle cx="1050" cy="150" r="5"/>
-      <circle cx="250" cy="350" r="4"/>
-      <circle cx="550" cy="400" r="4"/>
-      <circle cx="950" cy="450" r="4"/>
-      <circle cx="200" cy="550" r="4"/>
-      <circle cx="850" cy="600" r="4"/>
-      <circle cx="1250" cy="650" r="4"/>
-    </g>
-    <!-- Via dots filled -->
-    <g fill="#1e90ff" opacity="0.6">
-      <circle cx="350" cy="250" r="3"/>
-      <circle cx="700" cy="200" r="3"/>
-      <circle cx="1050" cy="150" r="3"/>
-      <circle cx="250" cy="350" r="2.5"/>
-      <circle cx="550" cy="400" r="2.5"/>
-      <circle cx="950" cy="450" r="2.5"/>
-      <circle cx="200" cy="550" r="2.5"/>
-      <circle cx="850" cy="600" r="2.5"/>
-      <circle cx="1250" cy="650" r="2.5"/>
-    </g>
-    <!-- Diagonal rising traces (like the reference image) -->
-    <g stroke="#1e90ff" stroke-width="1" fill="none" opacity="0.5" class="pcb-trace">
-      <line x1="100" y1="900" x2="100" y2="700"/>
-      <circle cx="100" cy="700" r="4" fill="none" stroke="#1e90ff" stroke-width="1.5"/>
-      <circle cx="100" cy="700" r="2" fill="#1e90ff"/>
-      <line x1="200" y1="900" x2="200" y2="750"/>
-      <circle cx="200" cy="750" r="4" fill="none" stroke="#1e90ff" stroke-width="1.5"/>
-      <circle cx="200" cy="750" r="2" fill="#1e90ff"/>
-      <line x1="400" y1="900" x2="400" y2="680"/>
-      <circle cx="400" cy="680" r="4" fill="none" stroke="#1e90ff" stroke-width="1.5"/>
-      <circle cx="400" cy="680" r="2" fill="#1e90ff"/>
-      <line x1="600" y1="900" x2="600" y2="720"/>
-      <circle cx="600" cy="720" r="4" fill="none" stroke="#1e90ff" stroke-width="1.5"/>
-      <circle cx="600" cy="720" r="2" fill="#1e90ff"/>
-      <line x1="750" y1="900" x2="750" y2="760"/>
-      <circle cx="750" cy="760" r="4" fill="none" stroke="#00b4ff" stroke-width="1.5"/>
-      <circle cx="750" cy="760" r="2" fill="#00b4ff"/>
-      <line x1="900" y1="900" x2="900" y2="700"/>
-      <circle cx="900" cy="700" r="4" fill="none" stroke="#00b4ff" stroke-width="1.5"/>
-      <circle cx="900" cy="700" r="2" fill="#00b4ff"/>
-      <line x1="1100" y1="900" x2="1100" y2="740"/>
-      <circle cx="1100" cy="740" r="4" fill="none" stroke="#1e90ff" stroke-width="1.5"/>
-      <circle cx="1100" cy="740" r="2" fill="#1e90ff"/>
-      <line x1="1300" y1="900" x2="1300" y2="720"/>
-      <circle cx="1300" cy="720" r="4" fill="none" stroke="#1e90ff" stroke-width="1.5"/>
-      <circle cx="1300" cy="720" r="2" fill="#1e90ff"/>
-    </g>
-    <!-- Connecting horizontal near bottom -->
-    <g stroke="#1e90ff" stroke-width="1" fill="none" opacity="0.4" class="pcb-trace">
-      <line x1="100" y1="700" x2="200" y2="700"/>
-      <line x1="200" y1="750" x2="400" y2="750"/>
-      <line x1="600" y1="720" x2="750" y2="720"/>
-      <line x1="750" y1="760" x2="900" y2="760"/>
-      <line x1="1100" y1="740" x2="1300" y2="740"/>
-    </g>
-    <!-- IC-like component boxes -->
-    <g stroke="#1e90ff" stroke-width="1" fill="rgba(30,144,255,0.03)" opacity="0.5">
-      <rect x="420" y="170" width="60" height="60" rx="4"/>
-      <rect x="820" y="320" width="80" height="60" rx="4"/>
-      <rect x="1130" y="470" width="70" height="60" rx="4"/>
-      <rect x="300" y="500" width="50" height="40" rx="3"/>
-    </g>
-    <!-- IC pins -->
-    <g stroke="#1e90ff" stroke-width="1" opacity="0.4">
-      <line x1="420" y1="185" x2="410" y2="185"/>
-      <line x1="420" y1="200" x2="410" y2="200"/>
-      <line x1="420" y1="215" x2="410" y2="215"/>
-      <line x1="480" y1="185" x2="490" y2="185"/>
-      <line x1="480" y1="200" x2="490" y2="200"/>
-      <line x1="480" y1="215" x2="490" y2="215"/>
-      <line x1="820" y1="335" x2="810" y2="335"/>
-      <line x1="820" y1="350" x2="810" y2="350"/>
-      <line x1="820" y1="365" x2="810" y2="365"/>
-      <line x1="900" y1="335" x2="910" y2="335"/>
-      <line x1="900" y1="350" x2="910" y2="350"/>
-      <line x1="900" y1="365" x2="910" y2="365"/>
-    </g>
-    <!-- Wavy data bus lines (like the reference) -->
-    <g stroke="#1e90ff" stroke-width="0.8" fill="none" opacity="0.3" class="pcb-trace">
-      <path d="M0,800 Q180,790 360,800 Q540,810 720,800 Q900,790 1080,800 Q1260,810 1440,800"/>
-      <path d="M0,820 Q180,810 360,820 Q540,830 720,820 Q900,810 1080,820 Q1260,830 1440,820"/>
-      <path d="M0,840 Q180,830 360,840 Q540,850 720,840 Q900,830 1080,840 Q1260,850 1440,840"/>
-    </g>
-  </svg>
-</div>
+<!-- ====== BACKGROUND ====== -->
+<div class="pcb-bg"></div>
 
 <!-- ====== NAV ====== -->
 <nav>
@@ -467,6 +328,7 @@
     <a href="#skills">Skill</a>
     <a href="#experience">Pengalaman</a>
     <a href="#projects">Proyek</a>
+    <a href="#sertifikasi">Sertifikat</a>
     <a href="#contact">Kontak</a>
   </div>
 </nav>
@@ -495,7 +357,7 @@
             <stop offset="100%" stop-color="#050d1a"/>
           </linearGradient>
         </defs>
-        <line id="p-rope-line" x1="0" y1="0" x2="0" y2="130"
+        <line id="p-rope-line" x1="0" y1="0" x2="0" y2="150"
           stroke="url(#rg)" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
       <div id="p-card" style="position:absolute;z-index:19;touch-action:none">
@@ -503,7 +365,8 @@
         <div class="nametag-card" id="p-nametag">
           <div class="nt-logo">POLITEKNIK NEGERI SEMARANG</div>
           <div class="nt-photo">
-            <img src="FotoProfil.jpeg" alt="Foto Gusti" onerror="this.style.display='none';this.parentElement.innerHTML+='<i class=\'ti ti-user\' style=\'font-size:44px;color:rgba(35,149,260,.30)\'></i>'">
+            <img src="FotoProfil.jpeg" alt="Foto Gusti" draggable="false"
+                 onerror="this.style.display='none';this.parentElement.innerHTML+='<i class=\'ti ti-user\'></i>'">
           </div>
           <div class="nt-name">GUSTI MUHAMMAD HAIRUL ALIM</div>
           <div class="nt-role">D4 TEKNIK REKAYASA ELEKTRONIKA</div>
@@ -511,7 +374,7 @@
           <div class="nt-stripes">
             <div class="nt-stripe" style="background:rgba(30,144,255,.6)"></div>
             <div class="nt-stripe" style="background:rgba(0,180,255,.4)"></div>
-            <div class="nt-stripe" style="background:rgba(35,149,260,.30)"></div>
+            <div class="nt-stripe" style="background:rgba(30,144,255,.25)"></div>
           </div>
         </div>
       </div>
@@ -549,9 +412,9 @@
         <p><strong>Pangkalan Bun, Kalimantan Tengah</strong><br>Saat ini berdomisili di Semarang sebagai mahasiswa aktif.</p>
       </div>
       <div class="about-card">
-        <h3>// Organisasi</h3>
-        <p>BEM Polines (Staf Muda), Liaison Officer Pengembangan Spiritual Mahasiswa (PESIMA), 
-         Kuliah Kerja Lapangan 2026 (Sie Acara),<br>Liaison Officer Vocatech Edufair 2026</p>
+        <h3>// ORGANISASI</h3>
+        <p>BEM Polines (Staf Muda), Liaison Officer Pengembangan Spiritual Mahasiswa (PESIMA),
+         Kuliah Kerja Lapangan 2026 (Sie Acara), Liaison Officer Vocatech Edufair 2026</p>
       </div>
       <div class="about-card">
         <h3>// MINAT</h3>
@@ -594,7 +457,7 @@
     <div class="sec-label">// 03. Pengalaman</div>
     <h2 class="sec-title">Riwayat Pengalaman</h2>
     <div class="timeline">
-     
+
       <div class="tl-item">
         <div class="tl-dot"></div>
         <div class="tl-date">MEI 2026 — Volunteer</div>
@@ -604,67 +467,55 @@
           Bertugas sebagai penghubung antar pihak dalam acara edukasi dan vokasi bertaraf nasional
           yang diselenggarakan oleh kampus.
         </div>
-          <img src="Sertifikat EduFair .jpeg" alt="Sertifikat Edufair"
-        style="width:100%;border-radius:8px;margin-top:.75rem;cursor:pointer;border:1px solid var(--border)"
-        onclick="this.style.transform=this.style.transform?'':'scale(1.5)';this.style.transition='transform .3s'">
+        <img src="Sertifikat EduFair .jpeg" alt="Sertifikat Edufair" loading="lazy">
       </div>
 
       <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-date">September 2025 - Februari 2026 Volunteer</div>
+        <div class="tl-date">SEPTEMBER 2025 - FEBRUARI 2026 — Volunteer</div>
         <div class="tl-title">Sie Acara — Kuliah Kerja Lapangan 2026</div>
         <div class="tl-place">Politeknik Negeri Semarang</div>
         <div class="tl-desc">
-          Mengoordinasikan pelaksanaan rangkaian acara KKL serta memastikan kegiatan berjalan 
+          Mengoordinasikan pelaksanaan rangkaian acara KKL serta memastikan kegiatan berjalan
           sesuai dengan rundown yang telah disusun.
         </div>
-        <img src="Sertifikat KKL.png" alt="Sertifikat KKL"
-        style="width:100%;border-radius:8px;margin-top:.75rem;cursor:pointer;border:1px solid var(--border)"
-        onclick="this.style.transform=this.style.transform?'':'scale(1.5)';this.style.transition='transform .3s'">
+        <img src="Sertifikat KKL.png" alt="Sertifikat KKL" loading="lazy">
       </div>
 
       <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-date">November 2024 - Mei 2025 ORGANISASI</div>
-        <div class="tl-title">Staf Muda Kementrian Agama — Badan Eksekutif Mahasiswa</div>
+        <div class="tl-date">NOVEMBER 2024 - MEI 2025 — Organisasi</div>
+        <div class="tl-title">Staf Muda Kementerian Agama — Badan Eksekutif Mahasiswa</div>
         <div class="tl-place">Politeknik Negeri Semarang</div>
         <div class="tl-desc">
           Berpartisipasi aktif dalam program kerja kementerian agama di lingkungan kampus dan
-          Membantu koordinasi kegiatan keagamaan dan sosial mahasiswa
+          membantu koordinasi kegiatan keagamaan dan sosial mahasiswa.
         </div>
-        <img src="Sertifikat Staff Muda Gusti Muhammad Hairul Alim_page-0001.jpg" alt="Sertifikat Staf Muda BEM"
-        style="width:100%;border-radius:8px;margin-top:.75rem;cursor:pointer;border:1px solid var(--border)"
-        onclick="this.style.transform=this.style.transform?'':'scale(1.5)';this.style.transition='transform .3s'">
+        <img src="Sertifikat Staff Muda Gusti Muhammad Hairul Alim_page-0001.jpg" alt="Sertifikat Staf Muda BEM" loading="lazy">
       </div>
 
-       <div class="tl-item">
+      <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-date">Juni 2024 - September 2024 Volunteer</div>
+        <div class="tl-date">JUNI 2024 - SEPTEMBER 2024 — Volunteer</div>
         <div class="tl-title">Liaison Officer Pengembangan Spiritual Mahasiswa Baru</div>
         <div class="tl-place">Politeknik Negeri Semarang</div>
         <div class="tl-desc">
-          Bertugas sebagai pendamping peserta dalam kegiatan pengembangan spiritual mahasiswa baru
+          Bertugas sebagai pendamping peserta dalam kegiatan pengembangan spiritual mahasiswa baru.
         </div>
-        <img src="SertifikatPesima.jpeg" alt="Sertifikat Pesima"
-        style="width:100%;border-radius:8px;margin-top:.75rem;cursor:pointer;border:1px solid var(--border)"
-        onclick="this.style.transform=this.style.transform?'':'scale(1.5)';this.style.transition='transform .3s'">
+        <img src="SertifikatPesima.jpeg" alt="Sertifikat Pesima" loading="lazy">
       </div>
 
-        <div class="tl-item">
+      <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-date">Juli 2022 - September 2022 MAGANG SMK</div>
+        <div class="tl-date">JULI 2022 - SEPTEMBER 2022 — Magang SMK</div>
         <div class="tl-title">Teknisi Listrik — PT Karya Mitra Sejahtera</div>
-        <div class="tl-place"></div>
         <div class="tl-desc">
-          Melakukan instalasi kelistrikan Rumah, pemasangan KWH meter, dan wiring listrik 1 fase.
+          Melakukan instalasi kelistrikan rumah, pemasangan KWH meter, dan wiring listrik 1 fase.
           Pengalaman langsung di lapangan dengan standar instalasi PLN.
         </div>
-        <img src="SertifikatMagangSMK.jpeg" alt="Sertifikat Magang SMK"
-        style="width:100%;border-radius:8px;margin-top:.75rem;cursor:pointer;border:1px solid var(--border)"
-        onclick="this.style.transform=this.style.transform?'':'scale(1.5)';this.style.transition='transform .3s'">
+        <img src="SertifikatMagangSMK.jpeg" alt="Sertifikat Magang SMK" loading="lazy">
       </div>
 
-     
     </div>
   </div>
 </section>
@@ -678,6 +529,7 @@
     <h2 class="sec-title">Karya &amp; Proyek</h2>
     <div class="proj-grid">
 
+      <!-- TA -->
       <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">Sistem Sorting Otomatis Berbasis YOLOv8 &amp; PLC</div>
@@ -685,9 +537,9 @@
         </div>
         <p class="proj-desc">
           Mengembangkan sistem penyortir otomatis berbasis PLC Omron CP1E dengan integrasi computer vision menggunakan YOLOv8.
-         Bertanggung jawab dalam pemrograman PLC menggunakan CX-Programmer, perancangan dan pengawatan (wiring) sistem kontrol, 
-         serta integrasi sensor dan aktuator. Melakukan pengujian komunikasi serial RS232 antara Python (YOLOv8) dan PLC 
-         untuk mengirimkan hasil klasifikasi objek sebagai dasar pengendalian proses penyortiran otomatis.
+          Bertanggung jawab dalam pemrograman PLC menggunakan CX-Programmer, perancangan dan pengawatan (wiring) sistem kontrol,
+          serta integrasi sensor dan aktuator. Melakukan pengujian komunikasi serial RS232 antara Python (YOLOv8) dan PLC
+          untuk mengirimkan hasil klasifikasi objek sebagai dasar pengendalian proses penyortiran otomatis.
         </p>
         <div class="proj-tags">
           <span class="tag">YOLOv8</span>
@@ -697,23 +549,24 @@
           <span class="tag">Otomasi Industri</span>
           <span class="tag">Python</span>
         </div>
-          <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="SistemSortirOtomatisTA.jpeg" style="width:50%;height:150px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="SistemSortirOtomatisTA1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <video controls playsinline preload="metadata" aria-label="Video Sistem Sortir" src="VidioSistemSortirTA.mp4"></video>
+        <div class="media-stack">
+          <img src="SistemSortirOtomatisTA.jpeg" alt="Sistem sortir otomatis TA - foto 1" loading="lazy">
+          <img src="SistemSortirOtomatisTA1.jpeg" alt="Sistem sortir otomatis TA - foto 2" loading="lazy">
+          <video controls playsinline preload="metadata" aria-label="Video Sistem Sortir Otomatis TA" src="VidioSistemSortirTA.mp4"></video>
         </div>
       </div>
 
+      <!-- Wiring AutoCAD -->
       <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">Wiring Input/Output menggunakan AutoCAD</div>
-          <div class="proj-badge">Wiring Diagram Input Output</div>
+          <div class="proj-badge">WIRING DIAGRAM I/O</div>
         </div>
         <p class="proj-desc">
-        Merancang gambar pengawatan (wiring diagram) Input dan Output untuk sistem penyortir otomatis berbasis PLC Omron CP1E.mmenggunakan Autodesk AutoCAD. 
-         Perancangan mencakup pemetaan koneksi perangkat input seperti sensor proximity, push button, emergency stop, reed switch, dan limit switch 
-         serta perangkat output berupa aktuator pneumatik, solenoid valve, dan relay .
-         Gambar dirancang sebagai panduan instalasi dan pengawatan antara perangkat lapangan dengan terminal I/O PLC.
+          Merancang gambar pengawatan (wiring diagram) Input dan Output untuk sistem penyortir otomatis berbasis PLC Omron CP1E menggunakan Autodesk AutoCAD.
+          Perancangan mencakup pemetaan koneksi perangkat input seperti sensor proximity, push button, emergency stop, reed switch, dan limit switch
+          serta perangkat output berupa aktuator pneumatik, solenoid valve, dan relay.
+          Gambar dirancang sebagai panduan instalasi dan pengawatan antara perangkat lapangan dengan terminal I/O PLC.
         </p>
         <div class="proj-tags">
           <span class="tag">AutoCAD</span>
@@ -721,21 +574,22 @@
           <span class="tag">Wiring Diagram</span>
           <span class="tag">PLC CP1E</span>
         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="WiringAutocad.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="WiringAutocad1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-         </div>
-      </div>     
-     
+        <div class="media-stack">
+          <img src="WiringAutocad.jpeg" alt="Wiring diagram AutoCAD - 1" loading="lazy">
+          <img src="WiringAutocad1.jpeg" alt="Wiring diagram AutoCAD - 2" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Sortir Batu Bara -->
       <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">Prototype Sistem Sortir Batu Bara Berbasis PLC</div>
-          <div class="proj-badge">Proyek Akademik</div>
+          <div class="proj-badge">PROYEK AKADEMIK</div>
         </div>
         <p class="proj-desc">
-         Melakukan pengawatan (wiring) pada sistem sortir batu bara berbasis PLC Omron CPM2A. 
-         Pekerjaan meliputi pemasangan dan penghubungan kabel pada komponen kontrol, push button, indikator, sensor, serta aktuator sesuai kebutuhan sistem. 
-         Kegiatan ini bertujuan membangun koneksi kelistrikan antarperangkat agar sistem kontrol dapat beroperasi sesuai urutan kerja yang dirancang.
+          Melakukan pengawatan (wiring) pada sistem sortir batu bara berbasis PLC Omron CPM2A.
+          Pekerjaan meliputi pemasangan dan penghubungan kabel pada komponen kontrol, push button, indikator, sensor, serta aktuator sesuai kebutuhan sistem.
+          Kegiatan ini bertujuan membangun koneksi kelistrikan antarperangkat agar sistem kontrol dapat beroperasi sesuai urutan kerja yang dirancang.
         </p>
         <div class="proj-tags">
           <span class="tag">PLC Omron CPM2A</span>
@@ -743,43 +597,45 @@
           <span class="tag">Control Panel</span>
           <span class="tag">CX Programmer</span>
         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="SortirBatuBara1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="SortirBatuBara2.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="SortirBatuBara3.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+        <div class="media-stack">
+          <img src="SortirBatuBara1.jpeg" alt="Prototype sortir batu bara - 1" loading="lazy">
+          <img src="SortirBatuBara2.jpeg" alt="Prototype sortir batu bara - 2" loading="lazy">
+          <img src="SortirBatuBara3.jpeg" alt="Prototype sortir batu bara - 3" loading="lazy">
         </div>
       </div>
 
+      <!-- TIA Portal -->
       <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">Simulasi Sistem Penyortiran Otomatis Menggunakan PLC Siemens</div>
-          <div class="proj-badge">Simulasi Proyek</div>
+          <div class="proj-badge">SIMULASI PROYEK</div>
         </div>
         <p class="proj-desc">
-         Merancang dan melakukan simulasi sistem penyortiran objek otomatis menggunakan Siemens TIA Portal dan Factory I/O. 
-         Membuat program PLC berbasis Ladder Diagram untuk mengendalikan proses penyortiran serta mengintegrasikan program PLC dengan simulasi plant virtual.
+          Merancang dan melakukan simulasi sistem penyortiran objek otomatis menggunakan Siemens TIA Portal dan Factory I/O.
+          Membuat program PLC berbasis Ladder Diagram untuk mengendalikan proses penyortiran serta mengintegrasikan program PLC dengan simulasi plant virtual.
         </p>
         <div class="proj-tags">
-          <span class="tag">TIAPortal</span>
-          <span class="Ledder Diagram</span>
+          <span class="tag">TIA Portal</span>
+          <span class="tag">Ladder Diagram</span>
           <span class="tag">Factory IO</span>
           <span class="tag">PLC Siemens</span>
         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-        <video controls playsinline preload="metadata" aria-label="Video HMI TJC"src="SimulasiTIAportal.mp4"></video>
+        <div class="media-stack">
+          <video controls playsinline preload="metadata" aria-label="Video Simulasi TIA Portal" src="SimulasiTIAportal.mp4"></video>
         </div>
-      </div>     
-     
+      </div>
+
+      <!-- HMI TJC -->
       <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">HMI TJC menggunakan USART HMI</div>
-          <div class="proj-badge">Proyek Akademik</div>
+          <div class="proj-badge">PROYEK AKADEMIK</div>
         </div>
         <p class="proj-desc">
-         Merancang dan mengembangkan antarmuka Human Machine Interface (HMI) menggunakan software USART HMI untuk menampilkan parameter dan status motor. 
-         Tampilan dilengkapi dengan set point, indikator RPM, arus motor, grafik monitoring, progress bar, serta status operasi motor (READY/RUN). 
-         ESP32 digunakan untuk mengirimkan data melalui komunikasi serial UART ke TJC HMI.
-         Pada tahap pengujian awal, digunakan data dummy untuk menguji fungsi visualisasi grafik dan respons antarmuka HMI.
+          Merancang dan mengembangkan antarmuka Human Machine Interface (HMI) menggunakan software USART HMI untuk menampilkan parameter dan status motor.
+          Tampilan dilengkapi dengan set point, indikator RPM, arus motor, grafik monitoring, progress bar, serta status operasi motor (READY/RUN).
+          ESP32 digunakan untuk mengirimkan data melalui komunikasi serial UART ke TJC HMI.
+          Pada tahap pengujian awal, digunakan data dummy untuk menguji fungsi visualisasi grafik dan respons antarmuka HMI.
         </p>
         <div class="proj-tags">
           <span class="tag">TJC HMI</span>
@@ -787,24 +643,24 @@
           <span class="tag">UART</span>
           <span class="tag">USART HMI</span>
         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="HMITJC.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="HMITJC1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <video controls playsinline preload="metadata" aria-label="Video HMI TJC"src="HMITJCVidio.mp4"></video>
+        <div class="media-stack">
+          <img src="HMITJC.jpeg" alt="HMI TJC - tampilan 1" loading="lazy">
+          <img src="HMITJC1.jpeg" alt="HMI TJC - tampilan 2" loading="lazy">
+          <video controls playsinline preload="metadata" aria-label="Video HMI TJC" src="HMTJCVidio.mp4"></video>
         </div>
       </div>
-     
-     
+
+      <!-- Smart Garage -->
       <div class="proj-card">
         <div class="proj-header">
-          <div class="proj-title">	Smart Garage</div>
-          <div class="proj-badge">Tugas Akhir Semester</div>
+          <div class="proj-title">Smart Garage</div>
+          <div class="proj-badge">TUGAS AKHIR SEMESTER</div>
         </div>
         <p class="proj-desc">
-          Mengembangkan sistem Smart Garage menggunakan Raspberry Pi Pico sebagai pengendali utama. 
-          Sistem mengintegrasikan sensor ultrasonik untuk mendeteksi keberadaan orang, RFID sebagai autentikasi akses, 
+          Mengembangkan sistem Smart Garage menggunakan Raspberry Pi Pico sebagai pengendali utama.
+          Sistem mengintegrasikan sensor ultrasonik untuk mendeteksi keberadaan orang, RFID sebagai autentikasi akses,
           motor servo untuk mekanisme buka-tutup pintu, serta push button untuk pengoperasian manual.
-          Saya bertanggung jawab dalam proses pengawatan (wiring) kabel, perakitan, dan integrasi komponen elektronik 
+          Saya bertanggung jawab dalam proses pengawatan (wiring) kabel, perakitan, dan integrasi komponen elektronik
           untuk memastikan seluruh perangkat terhubung dan bekerja sesuai fungsi sistem.
         </p>
         <div class="proj-tags">
@@ -813,21 +669,22 @@
           <span class="tag">Ultrasonic</span>
           <span class="tag">Motor Servo</span>
         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="SmartHome1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="SmartHome2.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="SmartHome3.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+        <div class="media-stack">
+          <img src="SmartHome1.jpeg" alt="Smart Garage - 1" loading="lazy">
+          <img src="SmartHome2.jpeg" alt="Smart Garage - 2" loading="lazy">
+          <img src="SmartHome3.jpeg" alt="Smart Garage - 3" loading="lazy">
         </div>
       </div>
-     
-    <div class="proj-card">
+
+      <!-- Water Level PID -->
+      <div class="proj-card">
         <div class="proj-header">
-          <div class="proj-title">WATER LEVEL CONTROL BERBASIS PID</div>
-          <div class="proj-badge">Tugas Akhir Semester</div>
+          <div class="proj-title">Water Level Control Berbasis PID</div>
+          <div class="proj-badge">TUGAS AKHIR SEMESTER</div>
         </div>
         <p class="proj-desc">
           Merancang sistem kontrol ketinggian air secara otomatis menggunakan Arduino dan sensor VL6180X.
-          Menggunakan metode PID di program menggunakan Matlab Simulink.
+          Menggunakan metode PID yang diprogram menggunakan Matlab Simulink.
         </p>
         <div class="proj-tags">
           <span class="tag">Arduino Uno</span>
@@ -835,38 +692,39 @@
           <span class="tag">Matlab</span>
           <span class="tag">Sensor VL6180X</span>
         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="fotowaterlevel1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="fotowaterlevel2.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+        <div class="media-stack">
+          <img src="fotowaterlevel1.jpeg" alt="Water level control PID - 1" loading="lazy">
+          <img src="fotowaterlevel2.jpeg" alt="Water level control PID - 2" loading="lazy">
         </div>
       </div>
 
-    <div class="proj-card">
+      <!-- DOL, FR, Star-Delta -->
+      <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">DOL, Forward-Reverse, Star-Delta</div>
-          <div class="proj-badge">Electrical Simulation Project</div>
+          <div class="proj-badge">ELECTRICAL SIMULATION</div>
         </div>
         <p class="proj-desc">
-         Merancang dan melakukan simulasi rangkaian kontrol motor listrik menggunakan software CADe SIMU,
-         meliputi rangkaian Direct On Line (DOL), Forward-Reverse, dan Star-Delta. Perancangan mencakup rangkaian kontrol dan daya, 
-         penggunaan kontaktor magnet, thermal overload relay (TOR), push button, serta sistem interlock dan proteksi motor.
-         Simulasi dilakukan untuk memahami prinsip kerja, urutan operasi, dan pengendalian motor listrik.
+          Merancang dan melakukan simulasi rangkaian kontrol motor listrik menggunakan software CADe SIMU,
+          meliputi rangkaian Direct On Line (DOL), Forward-Reverse, dan Star-Delta. Perancangan mencakup rangkaian kontrol dan daya,
+          penggunaan kontaktor magnet, thermal overload relay (TOR), push button, serta sistem interlock dan proteksi motor.
+          Simulasi dilakukan untuk memahami prinsip kerja, urutan operasi, dan pengendalian motor listrik.
         </p>
         <div class="proj-tags">
           <span class="tag">CADe SIMU</span>
-          <span class="tag">DOL Strarter</span>
+          <span class="tag">DOL Starter</span>
           <span class="tag">Forward-Reverse</span>
           <span class="tag">Star-Delta</span>
         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="RangkaianDOL1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="ForwardReverse1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="StarDelta1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+        <div class="media-stack">
+          <img src="RangkaianDOL1.jpeg" alt="Rangkaian DOL" loading="lazy">
+          <img src="ForwardReverse1.jpeg" alt="Rangkaian Forward-Reverse" loading="lazy">
+          <img src="StarDelta1.jpeg" alt="Rangkaian Star-Delta" loading="lazy">
         </div>
       </div>
 
-     
-    <div class="proj-card">
+      <!-- Instalasi Residensial -->
+      <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">Instalasi Kelistrikan Residensial</div>
           <div class="proj-badge">MAGANG</div>
@@ -882,29 +740,31 @@
           <span class="tag">Panel Listrik</span>
           <span class="tag">Standar PLN</span>
         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="FotoMagang1.jpg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="FotoMagang2.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="FotoMagang3.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+        <div class="media-stack">
+          <img src="FotoMagang1.jpg" alt="Instalasi kelistrikan residensial - 1" loading="lazy">
+          <img src="FotoMagang2.jpeg" alt="Instalasi kelistrikan residensial - 2" loading="lazy">
+          <img src="FotoMagang3.jpeg" alt="Instalasi kelistrikan residensial - 3" loading="lazy">
         </div>
       </div>
-     
+
     </div>
+    <p class="media-note">// klik foto untuk memperbesar</p>
   </div>
 </section>
- 
-<!-- ====== SERTIFIKASI ====== -->
-<section id="projects" class="blueprint-section">
-  <div class="reveal">
-    <div class="sec-label">// 05. Sertifikasi </div>
-    <h2 class="sec-title">Sertifikat</h2>
-    <div class="proj-grid">
+
 <div class="divider"></div>
 
-     <div class="proj-card">
+<!-- ====== SERTIFIKASI ====== -->
+<section id="sertifikasi" class="blueprint-section">
+  <div class="reveal">
+    <div class="sec-label">// 05. Sertifikasi</div>
+    <h2 class="sec-title">Sertifikat</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">Pelatihan Sistem Otomasi Industri 2026</div>
-          <div class="proj-badge">BNSP (LSP Polines)</div>
+          <div class="proj-badge">BNSP (LSP POLINES)</div>
         </div>
         <p class="proj-desc">
           Memiliki sertifikasi kompetensi pada bidang Otomasi Industri dengan kualifikasi Teknisi Otomasi Industri.
@@ -914,59 +774,61 @@
         <div class="proj-tags">
           <span class="tag">PLC</span>
           <span class="tag">Sistem Otomasi</span>
-          <span class="tag">Pnuematik</span>
-         </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="SERTIFIKATSISTEMOTOMASIINDUSTRI.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="SERTIFIKAT SISTEM OTOMASI INDUSTRI 1.jpeg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+          <span class="tag">Pneumatik</span>
+        </div>
+        <div class="media-stack">
+          <img src="SERTIFIKATSISTEMOTOMASIINDUSTRI.jpeg" alt="Sertifikat Sistem Otomasi Industri - 1" loading="lazy">
+          <img src="SERTIFIKAT SISTEM OTOMASI INDUSTRI 1.jpeg" alt="Sertifikat Sistem Otomasi Industri - 2" loading="lazy">
         </div>
       </div>
-     
-     <div class="proj-card">
+
+      <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">Pelatihan Manajemen Kualitas Air Kolam Perikanan Berbasis Internet of Things (IoT) 2026</div>
-          <div class="proj-badge">BPVP Bandung Barat</div>
+          <div class="proj-badge">BPVP BANDUNG BARAT</div>
         </div>
         <p class="proj-desc">
-          Melalui pelatihan ini, saya memperoleh pemahaman mengenai manajemen kualitas air kolam perikanan berbasis Internet of Things (IoT), 
-          khususnya penerapan mikrokontroler untuk sistem budidaya yang terintegrasi. 
-          Kompetensi yang dicapai mencakup pembuatan embedded system programming mikrokontroler dasar hingga berbasis IoT, 
+          Melalui pelatihan ini, saya memperoleh pemahaman mengenai manajemen kualitas air kolam perikanan berbasis Internet of Things (IoT),
+          khususnya penerapan mikrokontroler untuk sistem budidaya yang terintegrasi.
+          Kompetensi yang dicapai mencakup pembuatan embedded system programming mikrokontroler dasar hingga berbasis IoT,
           penyiapan kolam budidaya, serta penerapan Keselamatan dan Kesehatan Kerja (K3) di tempat kerja.
         </p>
         <div class="proj-tags">
           <span class="tag">Mikrokontroler</span>
           <span class="tag">IoT</span>
-          </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="SERTIFIKAT Manajemen Kualitas Air untuk Kolam Ikan Berbasis Internet of Things (IoT).jpg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="SERTIFIKAT Manajemen Kualitas Air untuk Kolam Ikan Berbasis Internet of Things (IoT) (2).jpg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+        </div>
+        <div class="media-stack">
+          <img src="SERTIFIKAT Manajemen Kualitas Air untuk Kolam Ikan Berbasis Internet of Things (IoT).jpg" alt="Sertifikat Manajemen Kualitas Air IoT - 1" loading="lazy">
+          <img src="SERTIFIKAT Manajemen Kualitas Air untuk Kolam Ikan Berbasis Internet of Things (IoT) (2).jpg" alt="Sertifikat Manajemen Kualitas Air IoT - 2" loading="lazy">
         </div>
       </div>
-     
-     <div class="proj-card">
+
+      <div class="proj-card">
         <div class="proj-header">
           <div class="proj-title">Pelatihan Sistem Otomasi Kelistrikan Industri Berbasis Aplikasi Seluler 2026</div>
-          <div class="proj-badge">BPVP Ambon</div>
+          <div class="proj-badge">BPVP AMBON</div>
         </div>
         <p class="proj-desc">
-          Melalui pelatihan ini, saya memperoleh pemahaman mengenai dasar otomasi kelistrikan industri, 
+          Melalui pelatihan ini, saya memperoleh pemahaman mengenai dasar otomasi kelistrikan industri,
           khususnya penerapan rangkaian dan kontrol kelistrikan dalam sistem otomasi.
           Kompetensi yang dicapai mencakup pembangunan dan pemasangan rangkaian instalasi motor listrik serta kontrol motor listrik.
         </p>
         <div class="proj-tags">
           <span class="tag">Motor Listrik</span>
           <span class="tag">Sistem Kontrol</span>
-          </div>
-        <div style="display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap">
-          <img src="SERTIFIKAT Otomasi Kelistrikan Industri Berbasis Aplikasi SeluleR.jpg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
-          <img src="SERTIFIKAT Otomasi Kelistrikan Industri Berbasis Aplikasi SeluleR (2).jpg" style="width:30%;height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">
+        </div>
+        <div class="media-stack">
+          <img src="SERTIFIKAT Otomasi Kelistrikan Industri Berbasis Aplikasi SeluleR.jpg" alt="Sertifikat Otomasi Kelistrikan Industri - 1" loading="lazy">
+          <img src="SERTIFIKAT Otomasi Kelistrikan Industri Berbasis Aplikasi SeluleR (2).jpg" alt="Sertifikat Otomasi Kelistrikan Industri - 2" loading="lazy">
         </div>
       </div>
-     
+
     </div>
   </div>
 </section>
- 
+
+<div class="divider"></div>
+
 <!-- ====== CONTACT ====== -->
 <section id="contact" class="blueprint-section">
   <div class="reveal">
@@ -1027,16 +889,15 @@
   <p>© 2026 Gusti Muhammad Hairul Alim · D4 Teknologi Rekayasa Elektronika · Politeknik Negeri Semarang</p>
 </footer>
 
+<!-- ====== LIGHTBOX ====== -->
+<div id="lightbox" aria-hidden="true">
+  <button id="lbClose" aria-label="Tutup">&times;</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
 <!-- ====== SCRIPTS ====== -->
 <script>
-  // ---- SOFTWARE LOGO SVGs (inline, official brand colors) ----
-  // Cara menambah logo software asli:
-  // 1. Cari file SVG logo dari website resmi software atau simpleicons.org
-  // 2. Simpan di folder yang sama dengan index.html, misal: logo-proteus.svg
-  // 3. Di swSkills, ganti svgInline dengan: imgSrc:'nama-file-logo.svg'
-  // 4. Render chip akan otomatis pakai <img> tag
-  // Contoh: {imgSrc:'logo-arduino.svg', label:'Arduino IDE', desc:'...'}
-
+  // ---- DATA SKILL ----
   const swSkills = [
     {imgSrc:'PROTEUS.jpeg',    label:'Proteus',      desc:'Simulasi Rangkaian'},
     {imgSrc:'ARDUINOIDE.jpeg', label:'Arduino IDE',  desc:'Mikrokontroler'},
@@ -1049,31 +910,28 @@
   ];
 
   const hwSkills = [
-    {icon:'ti-cpu',              name:'PLC Programming',  desc:'Ladder diagram, FBD, kontrol industri'},
+    {icon:'ti-cpu',              name:'PLC Programming',   desc:'Ladder diagram, FBD, kontrol industri'},
     {icon:'ti-bolt',             name:'Instalasi Listrik', desc:'1 fase & 3 fase, panel, wiring, PLN'},
     {icon:'ti-settings',         name:'Motor & VFD',       desc:'Pengendalian motor 3 fase + drive'},
     {icon:'ti-circuit-resistor', name:'Wiring Panel',      desc:'Panel kontrol, MCC, power distribution'},
     {icon:'ti-chart-line',       name:'Instrumentasi',     desc:'Sensor, transduser, kalibrasi'},
     {icon:'ti-cpu-2',            name:'Mikrokontroler',    desc:'Arduino, ESP8266, IoT'},
   ];
+
   const ssSkills = [
-    {icon:'ti-users',         name:'Teamwork',         desc:'Kerja tim & kolaborasi'},
-    {icon:'ti-message-circle',name:'Komunikasi',       desc:'Presentasi & koordinasi'},
-    {icon:'ti-bulb',          name:'Problem Solving',  desc:'Analisis & troubleshooting'},
-    {icon:'ti-clock',         name:'Manajemen Waktu',  desc:'Prioritas & efisiensi'},
-    {icon:'ti-award',         name:'Adaptabilitas',    desc:'Cepat menyesuaikan diri'},
+    {icon:'ti-users',          name:'Teamwork',        desc:'Kerja tim & kolaborasi'},
+    {icon:'ti-message-circle', name:'Komunikasi',      desc:'Presentasi & koordinasi'},
+    {icon:'ti-bulb',           name:'Problem Solving', desc:'Analisis & troubleshooting'},
+    {icon:'ti-clock',          name:'Manajemen Waktu', desc:'Prioritas & efisiensi'},
+    {icon:'ti-award',          name:'Adaptabilitas',   desc:'Cepat menyesuaikan diri'},
   ];
 
-  // Render software chips dengan SVG inline logo
-  document.getElementById('swGrid').innerHTML = swSkills.map(s => {
-    const icon = s.imgSrc
-      ? `<div class="sw-badge"><img src="${s.imgSrc}" alt="${s.label}"></div>`
-      : `<div class="sw-badge" style="width:24px;height:24px">${s.svgInline}</div>`;
-    return `<div class="skill-chip">
-      ${icon}
+  document.getElementById('swGrid').innerHTML = swSkills.map(s =>
+    `<div class="skill-chip">
+      <div class="sw-badge"><img src="${s.imgSrc}" alt="${s.label}"></div>
       <div><div class="chip-name">${s.label}</div><div class="chip-desc">${s.desc}</div></div>
-    </div>`;
-  }).join('');
+    </div>`
+  ).join('');
 
   ['hwGrid','ssGrid'].forEach((id, i) => {
     document.getElementById(id).innerHTML = (i===0 ? hwSkills : ssSkills).map(s =>
@@ -1085,7 +943,7 @@
   });
 
   // ---- PENDULUM PHYSICS ----
-  const ROPE = 145, G = 0.003, DAMP = 0.991;
+  const ROPE = 170, G = 0.003, DAMP = 0.991;
   const stage = document.getElementById('pendulumStage');
   const pcard = document.getElementById('p-card');
   const pntag = document.getElementById('p-nametag');
@@ -1103,7 +961,7 @@
 
   function draw(cx, cy){
     const sr = stage.getBoundingClientRect();
-    const cw = pcard.offsetWidth || 210;
+    const cw = pcard.offsetWidth || 260;
     pcard.style.left = (cx - sr.left - cw/2) + 'px';
     pcard.style.top  = (cy - sr.top) + 'px';
     const a  = anc();
@@ -1175,10 +1033,26 @@
     cancelAnimationFrame(raf); angle=-0.65; vel=0.05; raf=requestAnimationFrame(step);
   });
 
+  // ---- LIGHTBOX (klik foto untuk memperbesar) ----
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbImg.src=''; }
+  document.addEventListener('click', e => {
+    const img = e.target.closest('.media-stack img, .tl-item > img');
+    if(img){
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open'); lb.setAttribute('aria-hidden','false');
+      return;
+    }
+    if(lb.classList.contains('open')) closeLb();
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLb(); });
+
   // ---- SCROLL REVEAL ----
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-  }, {threshold: 0.1});
+  }, {threshold: 0.05});
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
   // ---- HAMBURGER ----
